@@ -1,0 +1,22 @@
+.game-page {
+  background: #1a1a2e;
+  justify-content: space-between;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.maze-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  min-height: 0;
+}
+
+@media (max-width: 768px) {
+  .maze-area {
+    padding: 2px;
+  }
+}

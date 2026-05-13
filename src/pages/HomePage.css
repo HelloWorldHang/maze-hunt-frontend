@@ -1,0 +1,174 @@
+.home-page {
+  justify-content: center;
+  background: linear-gradient(160deg, #FFF5E4 0%, #FFE8D6 50%, #FFDDD2 100%);
+}
+
+.home-bg-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.15;
+  filter: blur(40px);
+}
+
+.blob-1 {
+  width: 300px;
+  height: 300px;
+  background: var(--primary);
+  top: -50px;
+  right: -80px;
+  animation: float 8s ease-in-out infinite;
+}
+
+.blob-2 {
+  width: 250px;
+  height: 250px;
+  background: var(--secondary);
+  bottom: 10%;
+  left: -60px;
+  animation: float 10s ease-in-out infinite reverse;
+}
+
+.blob-3 {
+  width: 200px;
+  height: 200px;
+  background: var(--purple);
+  top: 30%;
+  right: 10%;
+  animation: float 12s ease-in-out infinite;
+}
+
+.bg-star {
+  position: absolute;
+  font-size: 24px;
+  color: var(--accent);
+  opacity: 0.6;
+  animation: float 5s ease-in-out infinite;
+}
+
+.star-1 { top: 15%; left: 10%; animation-delay: 0s; }
+.star-2 { top: 25%; right: 15%; animation-delay: 1.5s; font-size: 18px; }
+.star-3 { bottom: 20%; left: 20%; animation-delay: 3s; font-size: 32px; }
+
+.home-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 20px;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.logo-section {
+  margin-bottom: 8px;
+}
+
+.game-logo {
+  text-align: center;
+}
+
+.logo-maze {
+  font-size: 52px;
+  display: block;
+  animation: bounce 3s ease-in-out infinite;
+  color: var(--primary);
+  text-shadow: 0 4px 8px var(--shadow-warm);
+}
+
+.game-title {
+  font-family: var(--font-cn);
+  font-size: 48px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark), #FF8A5C);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  margin: 8px 0 4px;
+}
+
+.game-subtitle {
+  font-family: var(--font-en);
+  font-size: 18px;
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.player-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: white;
+  padding: 12px 24px;
+  border-radius: 50px;
+  box-shadow: 0 4px 16px var(--shadow-soft);
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.avatar-face {
+  font-size: 20px;
+  color: white;
+  font-family: var(--font-cn);
+  font-weight: bold;
+}
+
+.player-name {
+  font-family: var(--font-cn);
+  font-size: 18px;
+  color: var(--text-dark);
+}
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 280px;
+}
+
+.btn-large {
+  padding: 18px 36px;
+  font-size: 20px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-icon {
+  font-size: 22px;
+}
+
+.game-tips {
+  margin-top: 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  max-width: 300px;
+  font-family: var(--font-cn);
+}
+
+@media (max-width: 400px) {
+  .game-title { font-size: 36px; }
+  .logo-maze { font-size: 40px; }
+  .btn-large { padding: 14px 28px; font-size: 18px; }
+}

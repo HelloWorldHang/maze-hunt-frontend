@@ -1,0 +1,88 @@
+.game-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: rgba(15, 15, 35, 0.95);
+  border-bottom: 1px solid rgba(78, 205, 196, 0.1);
+  min-height: 48px;
+  gap: 8px;
+}
+
+.hud-left, .hud-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hud-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.hud-icon {
+  font-size: 16px;
+}
+
+.hud-value {
+  font-family: var(--font-en);
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+}
+
+.hud-center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hud-warning {
+  font-family: var(--font-cn);
+  font-size: 13px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  animation: pulse 1s ease-in-out infinite;
+  font-weight: bold;
+}
+
+.hud-warning.enemy-near {
+  background: rgba(255, 71, 87, 0.2);
+  color: #FF6B6B;
+  border: 1px solid rgba(255, 71, 87, 0.4);
+}
+
+.hud-warning.bomb-near {
+  background: rgba(253, 203, 110, 0.2);
+  color: #FDCB6E;
+  border: 1px solid rgba(253, 203, 110, 0.4);
+  animation: shake 0.5s ease-in-out infinite;
+}
+
+.hud-direction {
+  font-family: var(--font-cn);
+  font-size: 13px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: rgba(78, 205, 196, 0.2);
+  color: #4ECDC4;
+  border: 1px solid rgba(78, 205, 196, 0.4);
+}
+
+.hud-direction-arrow {
+  font-size: 20px;
+  color: var(--secondary);
+  font-weight: bold;
+}
+
+@media (max-width: 380px) {
+  .game-hud { padding: 6px 10px; }
+  .hud-warning, .hud-direction { font-size: 11px; padding: 2px 8px; }
+}

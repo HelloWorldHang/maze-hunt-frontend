@@ -1,0 +1,78 @@
+.result-page {
+  justify-content: center;
+  transition: background 0.5s ease;
+}
+
+.result-page.win {
+  background: linear-gradient(160deg, #FFF5E4, #E8F8F5, #D1FFDE);
+}
+
+.result-page.lose {
+  background: linear-gradient(160deg, #FFF5E4, #FFE8E8, #FFD6D6);
+}
+
+.result-page.draw {
+  background: linear-gradient(160deg, #FFF5E4, #E8E8FF, #F0E8FF);
+}
+
+.confetti-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  top: -20px;
+  animation: confettiFall 4s linear forwards;
+}
+
+.result-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  animation: fadeInScale 0.6s ease-out;
+  position: relative;
+  z-index: 1;
+}
+
+.result-emoji {
+  font-size: 80px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.result-text {
+  font-family: var(--font-cn);
+  font-size: 42px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.result-page.lose .result-text {
+  background: linear-gradient(135deg, #636E72, #2D3436);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.result-reason {
+  font-family: var(--font-cn);
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+.result-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+  width: 100%;
+  max-width: 250px;
+}

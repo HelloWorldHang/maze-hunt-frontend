@@ -7,11 +7,13 @@ interface Props {
   identity: PlayerIdentity
 }
 
-const AVATAR_COLORS = [
-  '#FF6B6B', '#4ECDC4', '#A29BFE', '#FDCB6E', '#FF8A5C',
-  '#2ED573', '#5F27CD', '#54A0FF', '#FF6348', '#1DD1A1',
-  '#F368E0', '#EE5A24', '#0984E3', '#00CEC9', '#6C5CE7',
-  '#FDA7DF', '#55E6C1', '#FD79A8', '#E17055', '#00B894',
+const AVATAR_GRADIENTS = [
+  'linear-gradient(135deg, #00F5FF, #00C4CC)',
+  'linear-gradient(135deg, #FF3366, #CC2952)',
+  'linear-gradient(135deg, #A29BFE, #7B74E8)',
+  'linear-gradient(135deg, #FFE66D, #F5D442)',
+  'linear-gradient(135deg, #FF8A5C, #E87050)',
+  'linear-gradient(135deg, #00F5A0, #00CC80)',
 ]
 
 export default function HomePage({ identity }: Props) {
@@ -32,30 +34,31 @@ export default function HomePage({ identity }: Props) {
     }
   }
 
-  const avatarColor = AVATAR_COLORS[(identity.avatarId - 1) % AVATAR_COLORS.length]
+  const avatarGradient = AVATAR_GRADIENTS[(identity.avatarId - 1) % AVATAR_GRADIENTS.length]
 
   return (
     <div className="page home-page">
       <div className="home-bg-decor">
-        <div className="bg-blob blob-1"></div>
-        <div className="bg-blob blob-2"></div>
-        <div className="bg-blob blob-3"></div>
-        <div className="bg-star star-1">&#9733;</div>
-        <div className="bg-star star-2">&#9733;</div>
-        <div className="bg-star star-3">&#9733;</div>
+        <div className="scan-line"></div>
+        <div className="bg-line line-1"></div>
+        <div className="bg-line line-2"></div>
+        <div className="bg-dot dot-1"></div>
+        <div className="bg-dot dot-2"></div>
+        <div className="bg-dot dot-3"></div>
+        <div className="bg-dot dot-4"></div>
       </div>
 
       <div className="home-content">
         <div className="logo-section">
           <div className="game-logo">
-            <span className="logo-maze">&#x2731;</span>
+            <span className="logo-maze">&#9670;</span>
             <h1 className="game-title">迷宫猎杀</h1>
-            <p className="game-subtitle">MazeHunt</p>
+            <p className="game-subtitle">MAZEHUNT</p>
           </div>
         </div>
 
         <div className="player-card">
-          <div className="avatar" style={{ background: avatarColor }}>
+          <div className="avatar" style={{ background: avatarGradient }}>
             <span className="avatar-face">
               {identity.nickname.charAt(0)}
             </span>
@@ -65,18 +68,24 @@ export default function HomePage({ identity }: Props) {
 
         <div className="button-group">
           <button className="btn btn-primary btn-large" onClick={handleStartMatch}>
-            <span className="btn-icon">&#9876;</span>
+            <span className="btn-icon">&#9654;</span>
             开始匹配
           </button>
           <button className="btn btn-secondary btn-large" onClick={handleAIMatch}>
-            <span className="btn-icon">&#129302;</span>
+            <span className="btn-icon">&#9651;</span>
             单人模式
           </button>
         </div>
 
         <div className="game-tips">
-          <p>在迷宫中猎杀对手！使用炸弹、射击、隐身来获取胜利</p>
+          在迷宫中猎杀对手 · 使用炸弹 · 射击 · 隐身来获取胜利
         </div>
+      </div>
+
+      <div className="home-decoration">
+        <div className="deco-item"></div>
+        <div className="deco-item"></div>
+        <div className="deco-item"></div>
       </div>
     </div>
   )

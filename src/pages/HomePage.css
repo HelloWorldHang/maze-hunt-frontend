@@ -1,6 +1,9 @@
 .home-page {
   justify-content: center;
-  background: linear-gradient(160deg, #FFF5E4 0%, #FFE8D6 50%, #FFDDD2 100%);
+  background: 
+    radial-gradient(ellipse at 20% 80%, rgba(0, 245, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(255, 51, 102, 0.06) 0%, transparent 50%),
+    var(--bg-deep);
 }
 
 .home-bg-decor {
@@ -10,51 +13,58 @@
   overflow: hidden;
 }
 
-.bg-blob {
+/* 网格背景 */
+.home-bg-decor::before {
+  content: '';
   position: absolute;
-  border-radius: 50%;
+  inset: 0;
+  background-image: 
+    linear-gradient(var(--wall-edge) 1px, transparent 1px),
+    linear-gradient(90deg, var(--wall-edge) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.03;
+  animation: flicker 4s ease-in-out infinite;
+}
+
+/* 扫描线 */
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    var(--primary), 
+    transparent);
   opacity: 0.15;
-  filter: blur(40px);
+  animation: scan-line 8s linear infinite;
 }
 
-.blob-1 {
-  width: 300px;
-  height: 300px;
-  background: var(--primary);
-  top: -50px;
-  right: -80px;
-  animation: float 8s ease-in-out infinite;
-}
-
-.blob-2 {
-  width: 250px;
-  height: 250px;
-  background: var(--secondary);
-  bottom: 10%;
-  left: -60px;
-  animation: float 10s ease-in-out infinite reverse;
-}
-
-.blob-3 {
-  width: 200px;
-  height: 200px;
-  background: var(--purple);
-  top: 30%;
-  right: 10%;
-  animation: float 12s ease-in-out infinite;
-}
-
-.bg-star {
+/* 装饰线条 */
+.bg-line {
   position: absolute;
-  font-size: 24px;
-  color: var(--accent);
-  opacity: 0.6;
-  animation: float 5s ease-in-out infinite;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  opacity: 0.1;
 }
 
-.star-1 { top: 15%; left: 10%; animation-delay: 0s; }
-.star-2 { top: 25%; right: 15%; animation-delay: 1.5s; font-size: 18px; }
-.star-3 { bottom: 20%; left: 20%; animation-delay: 3s; font-size: 32px; }
+.line-1 { width: 200px; height: 1px; top: 20%; left: 10%; }
+.line-2 { width: 150px; height: 1px; bottom: 30%; right: 15%; }
+
+/* 装饰点 */
+.bg-dot {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--primary);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--primary);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.dot-1 { top: 15%; left: 20%; animation-delay: 0s; }
+.dot-2 { top: 25%; right: 15%; animation-delay: 1s; }
+.dot-3 { bottom: 20%; left: 25%; animation-delay: 2s; }
+.dot-4 { bottom: 35%; right: 10%; animation-delay: 0.5s; }
 
 .home-content {
   position: relative;
@@ -62,7 +72,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 28px;
+  gap: 32px;
   padding: 20px;
   animation: fadeIn 0.8s ease-out;
 }
@@ -76,64 +86,70 @@
 }
 
 .logo-maze {
-  font-size: 52px;
+  font-size: 56px;
   display: block;
-  animation: bounce 3s ease-in-out infinite;
   color: var(--primary);
-  text-shadow: 0 4px 8px var(--shadow-warm);
+  text-shadow: 0 0 30px var(--primary), 0 0 60px rgba(0, 245, 255, 0.5);
+  animation: glow-pulse 3s ease-in-out infinite;
 }
 
 .game-title {
   font-family: var(--font-cn);
-  font-size: 48px;
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark), #FF8A5C);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-shadow: none;
-  margin: 8px 0 4px;
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-shadow: 
+    0 0 20px rgba(0, 245, 255, 0.5),
+    0 0 40px rgba(0, 245, 255, 0.3);
+  margin: 12px 0 6px;
+  letter-spacing: 8px;
 }
 
 .game-subtitle {
-  font-family: var(--font-en);
-  font-size: 18px;
+  font-family: var(--font-mono);
+  font-size: 14px;
   color: var(--text-muted);
-  font-weight: 600;
-  letter-spacing: 4px;
+  font-weight: 400;
+  letter-spacing: 6px;
   text-transform: uppercase;
 }
 
+/* 玩家卡片 - 暗色风格 */
 .player-card {
   display: flex;
   align-items: center;
   gap: 14px;
-  background: white;
+  background: var(--bg-panel);
   padding: 12px 24px;
-  border-radius: 50px;
-  box-shadow: 0 4px 16px var(--shadow-soft);
+  border-radius: 8px;
+  border: 1px solid var(--wall-edge);
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .avatar {
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  box-shadow: 0 0 15px rgba(0, 245, 255, 0.4);
 }
 
 .avatar-face {
   font-size: 20px;
-  color: white;
-  font-family: var(--font-cn);
+  color: var(--bg-deep);
   font-weight: bold;
 }
 
 .player-name {
-  font-family: var(--font-cn);
-  font-size: 18px;
-  color: var(--text-dark);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--text-primary);
+  letter-spacing: 1px;
 }
 
 .button-group {
@@ -146,29 +162,46 @@
 
 .btn-large {
   padding: 18px 36px;
-  font-size: 20px;
-  border-radius: 20px;
+  font-size: 16px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .btn-icon {
-  font-size: 22px;
+  font-size: 20px;
 }
 
 .game-tips {
-  margin-top: 16px;
+  margin-top: 12px;
   text-align: center;
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: 13px;
   max-width: 300px;
-  font-family: var(--font-cn);
+  font-family: var(--font-mono);
+  letter-spacing: 1px;
+  opacity: 0.7;
+}
+
+/* 底部装饰 */
+.home-decoration {
+  position: absolute;
+  bottom: 40px;
+  display: flex;
+  gap: 20px;
+  opacity: 0.3;
+}
+
+.deco-item {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), transparent);
 }
 
 @media (max-width: 400px) {
-  .game-title { font-size: 36px; }
-  .logo-maze { font-size: 40px; }
-  .btn-large { padding: 14px 28px; font-size: 18px; }
+  .game-title { font-size: 38px; letter-spacing: 4px; }
+  .logo-maze { font-size: 44px; }
+  .btn-large { padding: 14px 28px; font-size: 14px; }
 }

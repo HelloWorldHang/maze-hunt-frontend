@@ -3,138 +3,190 @@
   align-items: center;
   justify-content: space-between;
   padding: 12px 16px;
-  background: rgba(15, 15, 35, 0.95);
-  border-top: 1px solid rgba(78, 205, 196, 0.1);
-  gap: 16px;
-  user-select: none;
-  -webkit-user-select: none;
+  background: linear-gradient(180deg, rgba(15, 21, 35, 0.9) 0%, rgba(10, 14, 23, 0.95) 100%);
+  border-top: 1px solid rgba(0, 245, 255, 0.1);
+  backdrop-filter: blur(10px);
+  gap: 20px;
 }
 
-/* D-Pad */
 .dpad-area {
   flex-shrink: 0;
 }
 
 .dpad {
   display: grid;
-  grid-template-columns: 50px 50px 50px;
-  grid-template-rows: 50px 50px 50px;
-  gap: 3px;
+  grid-template-areas:
+    ". up ."
+    "left center right"
+    ". down .";
+  grid-template-columns: 48px 48px 48px;
+  grid-template-rows: 48px 48px 48px;
+  gap: 4px;
 }
 
 .dpad-btn {
-  border: none;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.08);
-  color: white;
+  background: rgba(30, 42, 66, 0.8);
+  border: 1px solid rgba(0, 245, 255, 0.2);
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.1s;
-  touch-action: manipulation;
+  transition: all 0.15s ease;
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .dpad-btn:active:not(:disabled) {
-  background: rgba(78, 205, 196, 0.3);
-  transform: scale(0.92);
+  background: rgba(0, 245, 255, 0.3);
+  border-color: var(--primary);
+  box-shadow: 
+    0 0 15px rgba(0, 245, 255, 0.4),
+    inset 0 0 10px rgba(0, 245, 255, 0.2);
+  transform: scale(0.95);
 }
 
 .dpad-btn:disabled {
-  opacity: 0.3;
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
-.dpad-up { grid-column: 2; grid-row: 1; }
-.dpad-left { grid-column: 1; grid-row: 2; }
-.dpad-center { grid-column: 2; grid-row: 2; background: rgba(255,255,255,0.03); border-radius: 10px; }
-.dpad-right { grid-column: 3; grid-row: 2; }
-.dpad-down { grid-column: 2; grid-row: 3; }
+.dpad-up { grid-area: up; }
+.dpad-down { grid-area: down; }
+.dpad-left { grid-area: left; }
+.dpad-right { grid-area: right; }
+.dpad-center { grid-area: center; }
+
+.dpad-center {
+  background: rgba(0, 245, 255, 0.05);
+  border: 1px dashed rgba(0, 245, 255, 0.15);
+  border-radius: 8px;
+}
 
 .dpad-arrow {
-  font-size: 18px;
-  opacity: 0.8;
+  font-size: 20px;
+  color: var(--primary);
+  text-shadow: 0 0 8px var(--primary);
 }
 
-/* Action Buttons */
+/* 操作按钮区域 */
 .action-area {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
+  flex: 1;
+  max-width: 200px;
 }
 
 .action-btn {
-  border: none;
-  border-radius: 14px;
-  padding: 10px 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 8px;
+  background: rgba(30, 42, 66, 0.8);
+  border: 1px solid rgba(0, 245, 255, 0.15);
+  border-radius: 8px;
   cursor: pointer;
-  transition: all 0.1s;
-  touch-action: manipulation;
-  min-width: 60px;
+  transition: all 0.15s ease;
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .action-btn:active:not(:disabled) {
-  transform: scale(0.9);
-  filter: brightness(1.2);
+  transform: scale(0.95);
 }
 
 .action-btn:disabled {
-  opacity: 0.3;
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
-.shoot-btn {
-  background: linear-gradient(135deg, rgba(255, 71, 87, 0.8), rgba(255, 107, 107, 0.6));
-  color: white;
-}
-
-.bomb-btn {
-  background: linear-gradient(135deg, rgba(253, 203, 110, 0.8), rgba(255, 138, 92, 0.6));
-  color: white;
-}
-
-.invis-btn {
-  background: linear-gradient(135deg, rgba(162, 155, 254, 0.8), rgba(108, 92, 231, 0.6));
-  color: white;
-}
-
-.reveal-btn {
-  background: linear-gradient(135deg, rgba(78, 205, 196, 0.8), rgba(59, 184, 176, 0.6));
-  color: white;
+.action-btn:active:not(:disabled) {
+  box-shadow: 
+    0 0 20px rgba(0, 245, 255, 0.4),
+    inset 0 0 15px rgba(0, 245, 255, 0.2);
 }
 
 .action-icon {
-  font-size: 20px;
+  font-size: 22px;
+  filter: drop-shadow(0 0 4px currentColor);
 }
 
 .action-label {
-  font-size: 10px;
-  font-family: var(--font-cn);
-  opacity: 0.9;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
 }
 
-/* Hide on desktop with keyboard */
-@media (min-width: 1024px) and (hover: hover) {
-  .virtual-controls {
-    opacity: 0.4;
-    transition: opacity 0.3s;
-  }
-  .virtual-controls:hover {
-    opacity: 1;
-  }
+/* 射击按钮 - 青色 */
+.shoot-btn .action-icon { color: #00F5FF; }
+.shoot-btn:active:not(:disabled) {
+  background: rgba(0, 245, 255, 0.2);
+  border-color: #00F5FF;
 }
 
-@media (max-width: 380px) {
-  .dpad {
-    grid-template-columns: 44px 44px 44px;
-    grid-template-rows: 44px 44px 44px;
-  }
-  .action-btn {
-    padding: 8px 10px;
-    min-width: 52px;
-  }
-  .action-icon { font-size: 16px; }
-  .virtual-controls { padding: 8px 12px; }
+/* 炸弹按钮 - 绿色 */
+.bomb-btn .action-icon { color: #00F5A0; }
+.bomb-btn:active:not(:disabled) {
+  background: rgba(0, 245, 160, 0.2);
+  border-color: #00F5A0;
+}
+
+/* 隐身按钮 - 紫色 */
+.invis-btn .action-icon { color: #A29BFE; }
+.invis-btn:active:not(:disabled) {
+  background: rgba(162, 155, 254, 0.2);
+  border-color: #A29BFE;
+}
+
+/* 暴露按钮 - 红色 */
+.reveal-btn .action-icon { color: #FF3366; }
+.reveal-btn:active:not(:disabled) {
+  background: rgba(255, 51, 102, 0.2);
+  border-color: #FF3366;
+}
+
+/* 按钮冷却状态 */
+.action-btn.cooldown {
+  opacity: 0.5;
+}
+
+.action-btn.cooldown::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 8px;
+}
+
+/* 移动提示箭头 */
+.movement-hint {
+  position: fixed;
+  bottom: 140px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  background: rgba(0, 245, 255, 0.1);
+  border: 1px solid var(--primary);
+  border-radius: 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--primary);
+  letter-spacing: 1px;
+  animation: hint-fade 2s ease-in-out forwards;
+  pointer-events: none;
+}
+
+@keyframes hint-fade {
+  0% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  20% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
 }

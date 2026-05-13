@@ -1,25 +1,45 @@
 :root {
-  --primary: #FF6B6B;
-  --primary-dark: #E85555;
-  --secondary: #4ECDC4;
-  --secondary-dark: #3BB8B0;
-  --accent: #FFE66D;
+  /* Dark Stealth Theme - Neon Cyber */
+  --primary: #00F5FF;       /* Cyan - 主角色 */
+  --primary-dark: #00C4CC;
+  --secondary: #FF3366;     /* Magenta - 敌人/危险 */
+  --secondary-dark: #CC2952;
+  --accent: #FFE66D;        /* Gold - 高亮 */
   --accent-dark: #F5D442;
-  --bg-warm: #FFF5E4;
-  --bg-cream: #FFFAF0;
-  --text-dark: #2D3436;
-  --text-muted: #636E72;
-  --shadow-warm: rgba(255, 107, 107, 0.2);
-  --shadow-soft: rgba(0, 0, 0, 0.08);
-  --danger: #FF4757;
-  --success: #2ED573;
-  --purple: #A29BFE;
-  --orange: #FDCB6E;
-  --wall-color: #8B7355;
-  --wall-top: #A0896A;
-  --path-color: #F8F1E4;
-  --font-cn: 'ZCOOL KuaiLe', cursive;
-  --font-en: 'Fredoka', sans-serif;
+  
+  /* 背景色系 */
+  --bg-deep: #0a0e17;       /* 最深背景 */
+  --bg-dark: #0f1523;       /* 主背景 */
+  --bg-panel: #151d2e;      /* 面板背景 */
+  --bg-hover: #1a2540;     /* 悬停色 */
+  
+  /* 迷宫色系 */
+  --wall-base: #1e2a42;    /* 墙体基础色 */
+  --wall-glow: #2a3a5c;    /* 墙体发光 */
+  --wall-edge: #3d5a8a;    /* 墙体边缘发光 */
+  --path-base: #080c14;     /* 路径底色 */
+  --path-grid: rgba(0, 245, 255, 0.03); /* 路径网格 */
+  
+  /* 文字色系 */
+  --text-primary: #E8F4F8;
+  --text-secondary: #8BA4B8;
+  --text-muted: #5A6E80;
+  
+  /* 功能色 */
+  --danger: #FF3366;
+  --danger-glow: rgba(255, 51, 102, 0.4);
+  --success: #00F5A0;
+  --warning: #FFE66D;
+  
+  /* 特效 */
+  --glow-cyan: 0 0 20px rgba(0, 245, 255, 0.6);
+  --glow-magenta: 0 0 20px rgba(255, 51, 102, 0.6);
+  --glow-gold: 0 0 15px rgba(255, 230, 109, 0.5);
+  
+  /* 字体 */
+  --font-cn: 'Noto Sans SC', sans-serif;
+  --font-en: 'Rajdhani', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
 }
 
 * {
@@ -33,8 +53,8 @@ html, body {
   height: 100%;
   overflow: hidden;
   font-family: var(--font-en), var(--font-cn), sans-serif;
-  background: var(--bg-warm);
-  color: var(--text-dark);
+  background: var(--bg-deep);
+  color: var(--text-primary);
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
@@ -46,25 +66,21 @@ html, body {
   flex-direction: column;
 }
 
-@keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-
+/* ============ 动画 ============ */
 @keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  33% { transform: translateY(-8px) rotate(2deg); }
-  66% { transform: translateY(4px) rotate(-1deg); }
-}
-
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+@keyframes glow-pulse {
+  0%, 100% { 
+    box-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary);
+    opacity: 1;
+  }
+  50% { 
+    box-shadow: 0 0 20px var(--primary), 0 0 40px var(--primary);
+    opacity: 0.8;
+  }
 }
 
 @keyframes fadeIn {
@@ -77,10 +93,15 @@ html, body {
   to { opacity: 1; transform: scale(1); }
 }
 
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-4px); }
-  75% { transform: translateX(4px); }
+@keyframes scan-line {
+  0% { transform: translateY(-100%); opacity: 0; }
+  50% { opacity: 0.3; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
 }
 
 @keyframes countdownPop {
@@ -89,9 +110,20 @@ html, body {
   100% { transform: scale(1); opacity: 1; }
 }
 
-@keyframes confettiFall {
-  0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
-  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+@keyframes danger-pulse {
+  0%, 100% { 
+    box-shadow: inset 0 0 30px var(--danger-glow);
+    opacity: 0.3;
+  }
+  50% { 
+    box-shadow: inset 0 0 60px var(--danger-glow);
+    opacity: 0.6;
+  }
+}
+
+@keyframes radar-sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .page {
@@ -104,18 +136,21 @@ html, body {
   overflow: hidden;
 }
 
+/* ============ 按钮样式 ============ */
 .btn {
   border: none;
-  border-radius: 16px;
+  border-radius: 8px;
   padding: 14px 32px;
   font-family: var(--font-cn);
-  font-size: 18px;
+  font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
   position: relative;
   overflow: hidden;
-  font-weight: 600;
   outline: none;
+  text-transform: uppercase;
+  letter-spacing: 2px;
 }
 
 .btn:active {
@@ -124,29 +159,31 @@ html, body {
 
 .btn-primary {
   background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color: white;
-  box-shadow: 0 6px 20px var(--shadow-warm);
+  color: var(--bg-deep);
+  box-shadow: var(--glow-cyan);
+  border: 1px solid var(--primary);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px var(--shadow-warm);
+  box-shadow: 0 0 30px var(--primary), 0 0 60px rgba(0, 245, 255, 0.4);
 }
 
 .btn-secondary {
-  background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
-  color: white;
-  box-shadow: 0 6px 20px rgba(78, 205, 196, 0.3);
-}
-
-.btn-accent {
-  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-  color: var(--text-dark);
-  box-shadow: 0 6px 20px rgba(255, 230, 109, 0.4);
-}
-
-.btn-outline {
-  background: white;
-  border: 3px solid var(--primary);
+  background: transparent;
   color: var(--primary);
+  border: 1px solid var(--primary);
+  box-shadow: 0 0 10px rgba(0, 245, 255, 0.2);
+}
+
+.btn-secondary:hover {
+  background: rgba(0, 245, 255, 0.1);
+  box-shadow: var(--glow-cyan);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, var(--danger), var(--secondary-dark));
+  color: white;
+  border: 1px solid var(--danger);
+  box-shadow: var(--glow-magenta);
 }

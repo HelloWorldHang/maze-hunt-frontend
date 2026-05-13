@@ -2,37 +2,18 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 16px;
-  background: rgba(15, 15, 35, 0.95);
-  border-bottom: 1px solid rgba(78, 205, 196, 0.1);
-  min-height: 48px;
-  gap: 8px;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, rgba(15, 21, 35, 0.95) 0%, rgba(15, 21, 35, 0.8) 100%);
+  border-bottom: 1px solid rgba(0, 245, 255, 0.15);
+  backdrop-filter: blur(10px);
+  min-height: 56px;
 }
 
-.hud-left, .hud-right {
+.hud-left,
+.hud-right {
   display: flex;
   align-items: center;
-  gap: 12px;
-}
-
-.hud-item {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 10px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.06);
-}
-
-.hud-icon {
-  font-size: 16px;
-}
-
-.hud-value {
-  font-family: var(--font-en);
-  font-size: 14px;
-  font-weight: 600;
-  color: white;
+  gap: 16px;
 }
 
 .hud-center {
@@ -40,49 +21,201 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 12px;
 }
 
+/* 资源图标 + 数值 */
+.hud-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(30, 42, 66, 0.6);
+  border-radius: 6px;
+  border: 1px solid rgba(61, 90, 138, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.hud-icon {
+  font-size: 20px;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+.bombs .hud-icon {
+  color: #00F5A0;
+}
+
+.invisibility .hud-icon {
+  color: #A29BFE;
+}
+
+.hud-value {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  min-width: 20px;
+  text-align: center;
+}
+
+/* 冷却动画效果 */
+.hud-item.cooling::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(0, 245, 255, 0.2) 50%, 
+    transparent 100%);
+  animation: cooldown-sweep 1s ease-in-out;
+}
+
+@keyframes cooldown-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* 危险警告 - 敌人接近 */
 .hud-warning {
-  font-family: var(--font-cn);
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
   font-size: 13px;
-  padding: 3px 10px;
-  border-radius: 12px;
-  animation: pulse 1s ease-in-out infinite;
-  font-weight: bold;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  animation: warning-pulse 0.8s ease-in-out infinite;
 }
 
-.hud-warning.enemy-near {
-  background: rgba(255, 71, 87, 0.2);
-  color: #FF6B6B;
-  border: 1px solid rgba(255, 71, 87, 0.4);
+.enemy-near {
+  background: rgba(255, 51, 102, 0.2);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  box-shadow: 0 0 15px rgba(255, 51, 102, 0.3);
 }
 
-.hud-warning.bomb-near {
-  background: rgba(253, 203, 110, 0.2);
-  color: #FDCB6E;
-  border: 1px solid rgba(253, 203, 110, 0.4);
-  animation: shake 0.5s ease-in-out infinite;
+.bomb-near {
+  background: rgba(255, 230, 109, 0.2);
+  border: 1px solid var(--warning);
+  color: var(--warning);
+  box-shadow: 0 0 15px rgba(255, 230, 109, 0.3);
 }
 
+@keyframes warning-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(0.98); }
+}
+
+/* 敌人方向指示器 */
 .hud-direction {
-  font-family: var(--font-cn);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(0, 245, 255, 0.1);
+  border: 1px solid var(--primary);
+  border-radius: 6px;
+  color: var(--primary);
+  font-family: var(--font-mono);
   font-size: 13px;
-  padding: 3px 10px;
-  border-radius: 12px;
-  background: rgba(78, 205, 196, 0.2);
-  color: #4ECDC4;
-  border: 1px solid rgba(78, 205, 196, 0.4);
+  letter-spacing: 1px;
+  box-shadow: 0 0 10px rgba(0, 245, 255, 0.2);
+}
+
+.hud-direction::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--primary);
+  border-radius: 50%;
+  animation: blink 1s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* 方向指示器（当前朝向） */
+.direction-indicator {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
 }
 
 .hud-direction-arrow {
-  font-size: 20px;
-  color: var(--secondary);
-  font-weight: bold;
+  font-size: 24px;
+  color: var(--primary);
+  text-shadow: 0 0 10px var(--primary);
+  animation: arrow-pulse 2s ease-in-out infinite;
 }
 
-@media (max-width: 380px) {
-  .game-hud { padding: 6px 10px; }
-  .hud-warning, .hud-direction { font-size: 11px; padding: 2px 8px; }
+@keyframes arrow-pulse {
+  0%, 100% { 
+    transform: scale(1);
+    text-shadow: 0 0 10px var(--primary);
+  }
+  50% { 
+    transform: scale(1.1);
+    text-shadow: 0 0 20px var(--primary), 0 0 30px var(--primary);
+  }
+}
+
+/* 低资源警告 */
+.hud-item.low .hud-value {
+  color: var(--danger);
+  animation: low-resource 0.5s ease-in-out infinite;
+}
+
+@keyframes low-resource {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* 屏幕边缘危险提示 */
+.screen-danger-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.screen-danger-overlay.enemy-near::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 80px rgba(255, 51, 102, 0.3);
+  animation: edge-danger 1s ease-in-out infinite;
+}
+
+.screen-danger-overlay.bomb-near::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 80px rgba(255, 230, 109, 0.2);
+  animation: edge-danger 1.5s ease-in-out infinite;
+}
+
+@keyframes edge-danger {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+}
+
+/* 隐身激活指示 */
+.hud-item.invisible {
+  border-color: #A29BFE;
+  box-shadow: 0 0 10px rgba(162, 155, 254, 0.4);
+}
+
+.hud-item.invisible .hud-icon {
+  animation: invisible-flicker 0.3s ease-in-out infinite;
+}
+
+@keyframes invisible-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
 }

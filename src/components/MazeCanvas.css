@@ -5,30 +5,57 @@
   align-items: center;
   justify-content: center;
   position: relative;
-  background: #080c14;
+  background:
+    linear-gradient(135deg, rgba(0, 245, 255, 0.045), transparent 26%),
+    radial-gradient(circle at center, rgba(0, 245, 255, 0.06), transparent 62%),
+    #050812;
+  border: 1px solid rgba(0, 245, 255, 0.18);
+  box-shadow: 0 22px 80px rgba(0, 0, 0, 0.5), inset 0 0 80px rgba(0, 0, 0, 0.48);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  overflow: hidden;
+}
+
+.maze-canvas-container::before {
+  content: 'TACTICAL MAP / LIVE FEED';
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: rgba(0, 245, 255, 0.52);
+  pointer-events: none;
+}
+
+.maze-canvas-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 245, 255, 0.06) 50%, transparent 100%);
+  height: 30%;
+  animation: scan-line 5s linear infinite;
 }
 
 .maze-canvas {
   display: block;
-  border: 1px solid rgba(0, 245, 255, 0.2);
-  box-shadow: 
-    0 0 30px rgba(0, 245, 255, 0.1),
+  border: 1px solid rgba(0, 245, 255, 0.28);
+  box-shadow:
+    0 0 34px rgba(0, 245, 255, 0.16),
+    0 0 90px rgba(0, 0, 0, 0.45),
     inset 0 0 60px rgba(0, 0, 0, 0.5);
 }
 
-/* 危险提示边框 */
 .maze-canvas-container.danger {
   animation: danger-pulse 0.5s ease-in-out infinite;
 }
 
-/* 爆炸效果叠加层 */
 .explosion-effect {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(circle at center, 
-    rgba(255, 51, 102, 0.3) 0%, 
-    transparent 70%);
+  background: radial-gradient(circle at center, rgba(255, 51, 102, 0.3) 0%, transparent 70%);
   animation: explosion-flash 0.3s ease-out forwards;
 }
 
@@ -37,7 +64,6 @@
   100% { opacity: 0; transform: scale(1.5); }
 }
 
-/* 命中时的屏幕震动 */
 .screen-shake {
   animation: shake 0.2s ease-out;
 }

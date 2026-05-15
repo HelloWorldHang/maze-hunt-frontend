@@ -1,22 +1,68 @@
 .game-page {
-  background: #1a1a2e;
+  height: 100vh;
+  min-height: 100vh;
   justify-content: space-between;
   padding: 0;
-  height: 100%;
   overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(0, 245, 255, 0.08), transparent 36rem),
+    radial-gradient(circle at 84% 72%, rgba(255, 51, 102, 0.08), transparent 24rem),
+    #050812;
+}
+
+.game-page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(0, 245, 255, 0.04), transparent 18%, transparent 82%, rgba(255, 51, 102, 0.04));
 }
 
 .maze-area {
   flex: 1;
+  width: 100%;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4px;
-  min-height: 0;
+  padding: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.maze-area::before,
+.maze-area::after {
+  content: '';
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  pointer-events: none;
+  border-color: rgba(0, 245, 255, 0.28);
+  opacity: 0.55;
+}
+
+.maze-area::before {
+  top: 16px;
+  left: 18px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.maze-area::after {
+  right: 18px;
+  bottom: 16px;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
 }
 
 @media (max-width: 768px) {
   .maze-area {
-    padding: 2px;
+    padding: 8px;
+  }
+
+  .maze-area::before,
+  .maze-area::after {
+    width: 80px;
+    height: 80px;
   }
 }

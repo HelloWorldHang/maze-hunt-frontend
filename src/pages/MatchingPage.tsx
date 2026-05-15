@@ -31,7 +31,6 @@ export default function MatchingPage({ identity, onMatchFound }: Props) {
         console.error('Failed to start match:', e)
       }
 
-      // Start polling
       pollRef.current = setInterval(async () => {
         try {
           const result = await pollMatch(identity.userId)
@@ -79,23 +78,30 @@ export default function MatchingPage({ identity, onMatchFound }: Props) {
 
   return (
     <div className="page matching-page">
-      <div className="matching-content">
+      <div className="matching-content tactical-panel">
+        <div className="matching-header">
+          <span className="tactical-label">MATCHMAKING ARRAY</span>
+          <span className="matching-time">T+{elapsed}s</span>
+        </div>
+
         <div className="matching-animation">
           <div className="maze-spinner">
+            <div className="spinner-grid"></div>
             <div className="spinner-ring ring-1"></div>
             <div className="spinner-ring ring-2"></div>
             <div className="spinner-ring ring-3"></div>
-            <div className="spinner-center">&#128269;</div>
+            <div className="spinner-sweep"></div>
+            <div className="spinner-center">⌖</div>
           </div>
         </div>
 
-        <h2 className="matching-text">
-          正在寻找对手{dots}
-        </h2>
+        <h2 className="matching-text">正在寻找对手{dots}</h2>
 
-        <p className="matching-time">
-          已等待 {elapsed} 秒
-        </p>
+        <div className="matching-stages">
+          <span>扫描信号</span>
+          <span>同步房间</span>
+          <span>等待接敌</span>
+        </div>
 
         <button className="btn btn-outline" onClick={handleCancel}>
           取消匹配

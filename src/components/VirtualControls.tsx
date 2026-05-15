@@ -14,7 +14,7 @@ export default function VirtualControls({ onAction, disabled }: Props) {
     onAction('MOVE', direction)
     moveIntervalRef.current = setInterval(() => {
       onAction('MOVE', direction)
-    }, 180) // Match server move cooldown
+    }, 180)
   }, [onAction, disabled])
 
   const stopMoveRepeat = useCallback(() => {
@@ -36,6 +36,7 @@ export default function VirtualControls({ onAction, disabled }: Props) {
 
   return (
     <div className="virtual-controls">
+      <div className="control-label">MOBILE COMMAND DECK</div>
       <div className="dpad-area">
         <div className="dpad">
           <button
@@ -47,7 +48,7 @@ export default function VirtualControls({ onAction, disabled }: Props) {
             onMouseLeave={handleDirUp}
             disabled={disabled}
           >
-            <span className="dpad-arrow">&#9650;</span>
+            <span className="dpad-arrow">▲</span>
           </button>
           <button
             className="dpad-btn dpad-left"
@@ -58,9 +59,9 @@ export default function VirtualControls({ onAction, disabled }: Props) {
             onMouseLeave={handleDirUp}
             disabled={disabled}
           >
-            <span className="dpad-arrow">&#9664;</span>
+            <span className="dpad-arrow">◀</span>
           </button>
-          <div className="dpad-center"></div>
+          <div className="dpad-center">MOVE</div>
           <button
             className="dpad-btn dpad-right"
             onTouchStart={handleDirDown('RIGHT')}
@@ -70,7 +71,7 @@ export default function VirtualControls({ onAction, disabled }: Props) {
             onMouseLeave={handleDirUp}
             disabled={disabled}
           >
-            <span className="dpad-arrow">&#9654;</span>
+            <span className="dpad-arrow">▶</span>
           </button>
           <button
             className="dpad-btn dpad-down"
@@ -81,7 +82,7 @@ export default function VirtualControls({ onAction, disabled }: Props) {
             onMouseLeave={handleDirUp}
             disabled={disabled}
           >
-            <span className="dpad-arrow">&#9660;</span>
+            <span className="dpad-arrow">▼</span>
           </button>
         </div>
       </div>
@@ -93,7 +94,7 @@ export default function VirtualControls({ onAction, disabled }: Props) {
           onClick={() => onAction('SHOOT')}
           disabled={disabled}
         >
-          <span className="action-icon">&#128167;</span>
+          <span className="action-icon">⌁</span>
           <span className="action-label">射击</span>
         </button>
         <button
@@ -102,7 +103,7 @@ export default function VirtualControls({ onAction, disabled }: Props) {
           onClick={() => onAction('PLACE_BOMB')}
           disabled={disabled}
         >
-          <span className="action-icon">&#128163;</span>
+          <span className="action-icon">●</span>
           <span className="action-label">炸弹</span>
         </button>
         <button
@@ -111,7 +112,7 @@ export default function VirtualControls({ onAction, disabled }: Props) {
           onClick={() => onAction('USE_INVISIBILITY')}
           disabled={disabled}
         >
-          <span className="action-icon">&#128123;</span>
+          <span className="action-icon">◆</span>
           <span className="action-label">隐身</span>
         </button>
         <button
@@ -120,7 +121,7 @@ export default function VirtualControls({ onAction, disabled }: Props) {
           onClick={() => onAction('SELF_REVEAL')}
           disabled={disabled}
         >
-          <span className="action-icon">&#128065;</span>
+          <span className="action-icon">◉</span>
           <span className="action-label">暴露</span>
         </button>
       </div>

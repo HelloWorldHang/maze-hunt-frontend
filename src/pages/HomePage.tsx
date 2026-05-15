@@ -16,6 +16,12 @@ const AVATAR_GRADIENTS = [
   'linear-gradient(135deg, #00F5A0, #00CC80)',
 ]
 
+const BRIEFING_ITEMS = [
+  { label: 'WEAPON', value: '定向射击', tone: 'cyan' },
+  { label: 'TRAP', value: '近域炸弹', tone: 'gold' },
+  { label: 'STEALTH', value: '短时隐身', tone: 'violet' },
+]
+
 export default function HomePage({ identity }: Props) {
   const navigate = useNavigate()
 
@@ -35,6 +41,7 @@ export default function HomePage({ identity }: Props) {
   }
 
   const avatarGradient = AVATAR_GRADIENTS[(identity.avatarId - 1) % AVATAR_GRADIENTS.length]
+  const shortId = identity.userId.slice(-6).toUpperCase()
 
   return (
     <div className="page home-page">
@@ -48,45 +55,63 @@ export default function HomePage({ identity }: Props) {
         <div className="bg-dot dot-4"></div>
       </div>
 
-      <div className="home-content">
-        <div className="logo-section">
+      <main className="home-shell">
+        <section className="hero-panel tactical-panel">
+          <div className="hero-kicker">TACTICAL MAZE ARENA</div>
           <div className="game-logo">
-            <span className="logo-maze">&#9670;</span>
-            <h1 className="game-title">迷宫猎杀</h1>
-            <p className="game-subtitle">MAZEHUNT</p>
+            <span className="logo-mark">◇</span>
+            <div>
+              <h1 className="game-title">迷宫猎杀</h1>
+              <p className="game-subtitle">MAZEHUNT</p>
+            </div>
           </div>
-        </div>
+          <p className="hero-copy">
+            在黑域迷宫中锁定敌方信号，利用视野、陷阱和短时隐身完成一次干净猎杀。
+          </p>
 
-        <div className="player-card">
-          <div className="avatar" style={{ background: avatarGradient }}>
-            <span className="avatar-face">
-              {identity.nickname.charAt(0)}
-            </span>
+          <div className="briefing-grid">
+            {BRIEFING_ITEMS.map(item => (
+              <div className={`briefing-card ${item.tone}`} key={item.label}>
+                <span>{item.label}</span>
+                <strong>{item.value}</strong>
+              </div>
+            ))}
           </div>
-          <span className="player-name">{identity.nickname}</span>
-        </div>
+        </section>
 
-        <div className="button-group">
-          <button className="btn btn-primary btn-large" onClick={handleStartMatch}>
-            <span className="btn-icon">&#9654;</span>
-            开始匹配
-          </button>
-          <button className="btn btn-secondary btn-large" onClick={handleAIMatch}>
-            <span className="btn-icon">&#9651;</span>
-            单人模式
-          </button>
-        </div>
+        <aside className="launch-panel tactical-panel">
+          <div className="panel-header">
+            <span className="tactical-label">OPERATOR</span>
+            <span className="online-pill">ONLINE</span>
+          </div>
 
-        <div className="game-tips">
-          在迷宫中猎杀对手 · 使用炸弹 · 射击 · 隐身来获取胜利
-        </div>
-      </div>
+          <div className="player-card">
+            <div className="avatar" style={{ background: avatarGradient }}>
+              <span className="avatar-face">{identity.nickname.charAt(0)}</span>
+            </div>
+            <div className="player-meta">
+              <span className="player-name">{identity.nickname}</span>
+              <span className="player-id">ID {shortId}</span>
+            </div>
+          </div>
 
-      <div className="home-decoration">
-        <div className="deco-item"></div>
-        <div className="deco-item"></div>
-        <div className="deco-item"></div>
-      </div>
+          <div className="mission-card">
+            <span className="mission-label">CURRENT DIRECTIVE</span>
+            <p>进入战区，寻找对手，保持移动并控制关键通道。</p>
+          </div>
+
+          <div className="button-group">
+            <button className="btn btn-primary btn-large" onClick={handleStartMatch}>
+              <span className="btn-icon">▶</span>
+              开始匹配
+            </button>
+            <button className="btn btn-secondary btn-large" onClick={handleAIMatch}>
+              <span className="btn-icon">△</span>
+              单人模式
+            </button>
+          </div>
+        </aside>
+      </main>
     </div>
   )
 }

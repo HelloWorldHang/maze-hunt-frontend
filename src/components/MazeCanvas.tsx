@@ -31,6 +31,103 @@ export default function MazeCanvas({ gameState, myUserId }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const trailRef = useRef<{ x: number; y: number; opacity: number }[]>([])
 
+  const drawPlayer = useCallback((
+    ctx: CanvasRenderingContext2D,
+    x: number, y: number,
+    direction: Direction,
+    cellSize: number,
+    glowColor: string,
+    coreColor: string,
+    isSelf: boolean,
+  ) => {
+    const px = x * cellSize + cellSize / 2
+    const py = y * cellSize + cellSize / 2
+    const radius = cellSize * 0.34
+
+    const glowSize = radius * 2
+    const glowGradient = ctx.createRadialGradient(px, py, radius * 0.5, px, py, glowSize)
+    glowGradient.addColorStop(0, glowColor + '40')
+    glowGradient.addColorStop(0.5, glowColor + '20')
+    glowGradient.addColorStop(1, 'transparent')
+    ctx.fillStyle = glowGradient
+    ctx.beginPath()
+    ctx.arc(px, py, glowSize, 0, Math.PI * 2)
+    ctx.fill()
+
+    ctx.beginPath()
+    ctx.arc(px, py, radius, 0, Math.PI * 2)
+    ctx.fillStyle = coreColor
+    ctx.shadowColor = glowColor
+    ctx.shadowBlur = 20
+    ctx.fill()
+    ctx.shadowBlur = 0
+
+    ctx.beginPath()
+    ctx.arc(px, py, radius * 0.75, 0, Math.PI * 2)
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.3)'
+    ctx.fill()
+
+    ctx.beginPath()
+    ctx.arc(px, py, radius * 0.25, 0, Math.PI * 2)
+    ctx.fillStyle = glowColor
+    ctx.fill()
+
+    const arrowDist = radius + cellSize * 0.2
+    let arrowX = px
+    let arrowY = py
+
+    switch (direction) {
+      case 'UP': arrowY -= arrowDist; break
+      case 'DOWN': arrowY += arrowDist; break
+      case 'LEFT': arrowX -= arrowDist; break
+      case 'RIGHT': arrowX += arrowDist; break
+    }
+
+    ctx.beginPath()
+    ctx.arc(arrowX, arrowY, cellSize * 0.12, 0, Math.PI * 2)
+    ctx.fillStyle = glowColor
+    ctx.shadowColor = glowColor
+    ctx.shadowBlur = 15
+    ctx.fill()
+    ctx.shadowBlur = 0
+
+    ctx.save()
+    ctx.globalAlpha = 0.5
+    const trailLength = cellSize * 0.4
+    let trailEndX = arrowX, trailEndY = arrowY
+
+    switch (direction) {
+      case 'UP': trailEndY = arrowY + trailLength; break
+      case 'DOWN': trailEndY = arrowY - trailLength; break
+      case 'LEFT': trailEndX = arrowX + trailLength; break
+      case 'RIGHT': trailEndX = arrowX - trailLength; break
+    }
+
+    const trailGrad = ctx.createLinearGradient(arrowX, arrowY, trailEndX, trailEndY)
+    trailGrad.addColorStop(0, glowColor)
+    trailGrad.addColorStop(1, 'transparent')
+    ctx.strokeStyle = trailGrad
+    ctx.lineWidth = 3
+    ctx.lineCap = 'round'
+    ctx.beginPath()
+    ctx.moveTo(arrowX, arrowY)
+    ctx.lineTo(trailEndX, trailEndY)
+    ctx.stroke()
+    ctx.restore()
+
+    if (isSelf && gameState.myPlayer?.invisibilityLeft !== undefined && gameState.myPlayer.invisibilityLeft > 0) {
+      ctx.globalAlpha = 0.3
+      ctx.beginPath()
+      ctx.arc(px, py, radius * 1.2, 0, Math.PI * 2)
+      ctx.strokeStyle = glowColor
+      ctx.lineWidth = 2
+      ctx.setLineDash([5, 5])
+      ctx.stroke()
+      ctx.setLineDash([])
+      ctx.globalAlpha = 1
+    }
+  }, [gameState.myPlayer])
+
   const draw = useCallback(() => {
     const canvas = canvasRef.current
     const container = containerRef.current
@@ -169,7 +266,7 @@ export default function MazeCanvas({ gameState, myUserId }: Props) {
 
       // 子弹光线轨迹
       const direction = bullet.direction || 'RIGHT'
-      let trailLength = cellSize * 0.8
+      const trailLength = cellSize * 0.8
 
       ctx.save()
       ctx.globalAlpha = 0.6
@@ -258,114 +355,7 @@ export default function MazeCanvas({ gameState, myUserId }: Props) {
       drawPlayer(ctx, gameState.myPlayer.x, gameState.myPlayer.y,
         gameState.myPlayer.direction, cellSize, COLORS.selfGlow, COLORS.selfCore, true)
     }
-  }, [gameState, myUserId])
-
-  function drawPlayer(
-    ctx: CanvasRenderingContext2D,
-    x: number, y: number,
-    direction: Direction,
-    cellSize: number,
-    glowColor: string,
-    coreColor: string,
-    isSelf: boolean,
-  ) {
-    const px = x * cellSize + cellSize / 2
-    const py = y * cellSize + cellSize / 2
-    const radius = cellSize * 0.34
-
-    // ========== 外发光效果 ==========
-    const glowSize = radius * 2
-    const glowGradient = ctx.createRadialGradient(px, py, radius * 0.5, px, py, glowSize)
-    glowGradient.addColorStop(0, glowColor + '40')
-    glowGradient.addColorStop(0.5, glowColor + '20')
-    glowGradient.addColorStop(1, 'transparent')
-    ctx.fillStyle = glowGradient
-    ctx.beginPath()
-    ctx.arc(px, py, glowSize, 0, Math.PI * 2)
-    ctx.fill()
-
-    // ========== 玩家主体（抽象剪影风格） ==========
-    // 外圈
-    ctx.beginPath()
-    ctx.arc(px, py, radius, 0, Math.PI * 2)
-    ctx.fillStyle = coreColor
-    ctx.shadowColor = glowColor
-    ctx.shadowBlur = 20
-    ctx.fill()
-    ctx.shadowBlur = 0
-
-    // 内圈
-    ctx.beginPath()
-    ctx.arc(px, py, radius * 0.75, 0, Math.PI * 2)
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.3)'
-    ctx.fill()
-
-    // 中心点
-    ctx.beginPath()
-    ctx.arc(px, py, radius * 0.25, 0, Math.PI * 2)
-    ctx.fillStyle = glowColor
-    ctx.fill()
-
-    // ========== 方向光芒指示器 ==========
-    const arrowDist = radius + cellSize * 0.2
-    let arrowX = px
-    let arrowY = py
-
-    switch (direction) {
-      case 'UP': arrowY -= arrowDist; break
-      case 'DOWN': arrowY += arrowDist; break
-      case 'LEFT': arrowX -= arrowDist; break
-      case 'RIGHT': arrowX += arrowDist; break
-    }
-
-    // 方向光芒
-    ctx.beginPath()
-    ctx.arc(arrowX, arrowY, cellSize * 0.12, 0, Math.PI * 2)
-    ctx.fillStyle = glowColor
-    ctx.shadowColor = glowColor
-    ctx.shadowBlur = 15
-    ctx.fill()
-    ctx.shadowBlur = 0
-
-    // 光芒拖尾
-    ctx.save()
-    ctx.globalAlpha = 0.5
-    const trailLength = cellSize * 0.4
-    let trailEndX = arrowX, trailEndY = arrowY
-
-    switch (direction) {
-      case 'UP': trailEndY = arrowY + trailLength; break
-      case 'DOWN': trailEndY = arrowY - trailLength; break
-      case 'LEFT': trailEndX = arrowX + trailLength; break
-      case 'RIGHT': trailEndX = arrowX - trailLength; break
-    }
-
-    const trailGrad = ctx.createLinearGradient(arrowX, arrowY, trailEndX, trailEndY)
-    trailGrad.addColorStop(0, glowColor)
-    trailGrad.addColorStop(1, 'transparent')
-    ctx.strokeStyle = trailGrad
-    ctx.lineWidth = 3
-    ctx.lineCap = 'round'
-    ctx.beginPath()
-    ctx.moveTo(arrowX, arrowY)
-    ctx.lineTo(trailEndX, trailEndY)
-    ctx.stroke()
-    ctx.restore()
-
-    // ========== 隐身状态效果 ==========
-    if (isSelf && gameState.myPlayer?.invisibilityLeft !== undefined && gameState.myPlayer.invisibilityLeft > 0) {
-      // 隐身时：虚影效果
-      ctx.globalAlpha = 0.3
-      ctx.beginPath()
-      ctx.arc(px, py, radius * 1.2, 0, Math.PI * 2)
-      ctx.strokeStyle = glowColor
-      ctx.lineWidth = 2
-      ctx.setLineDash([5, 5])
-      ctx.stroke()
-      ctx.setLineDash([])
-      ctx.globalAlpha = 1
-    }
-  }
+  }, [gameState, myUserId, drawPlayer])
 
   // Auto-resize and redraw
   useEffect(() => {
